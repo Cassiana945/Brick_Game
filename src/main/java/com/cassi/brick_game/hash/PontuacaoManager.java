@@ -33,27 +33,21 @@ public class PontuacaoManager {
         return instance;
     }
 
-    // Adicionar nova pontuação
     public void adicionarPontuacaoAtual(int pontos) {
-        // Usar timestamp como chave única
         long timestamp = System.currentTimeMillis();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
         String dataAtual = sdf.format(new Date());
         String registro = pontos + "|" + dataAtual;
 
-        // Salvar no HashMap
         pontuacoes.put((int) (timestamp % Integer.MAX_VALUE), registro);
 
-        // Salvar no SharedPreferences
         salvarPontuacoes();
     }
 
-    // Obter todas as pontuações
     public HashMap<Integer, String> getTodasPontuacoes() {
         return new HashMap<>(pontuacoes);
     }
 
-    // Obter pontuação mais alta
     public int getPontuacaoMaisAlta() {
         int maisAlta = 0;
         for (String registro : pontuacoes.values()) {
@@ -72,11 +66,9 @@ public class PontuacaoManager {
         return maisAlta;
     }
 
-    // Obter pontuações ordenadas (maior para menor)
     public List<String> getPontuacoesOrdenadas() {
         List<PontuacaoEntry> entries = new ArrayList<>();
 
-        // Converter HashMap para lista de objetos
         for (String registro : pontuacoes.values()) {
             String[] partes = registro.split("\\|");
             if (partes.length >= 2) {
@@ -115,14 +107,10 @@ public class PontuacaoManager {
         }
     }
 
-    // Salvar no SharedPreferences SEM Gson
     private void salvarPontuacoes() {
         SharedPreferences.Editor editor = prefs.edit();
-
-        // Primeiro, salvar o número total de pontuações
         editor.putInt(PONTUACOES_COUNT, pontuacoes.size());
-
-        // Salvar cada pontuação individualmente
+        
         int index = 0;
         for (Map.Entry<Integer, String> entry : pontuacoes.entrySet()) {
             String key = "pontuacao_" + index;
@@ -134,7 +122,6 @@ public class PontuacaoManager {
         editor.apply();
     }
 
-    // Carregar do SharedPreferences SEM Gson
     private void carregarPontuacoes() {
         pontuacoes.clear();
 
@@ -145,7 +132,6 @@ public class PontuacaoManager {
             String value = prefs.getString(key, "");
 
             if (!value.isEmpty()) {
-                // Formato: chave:valor
                 int separatorIndex = value.indexOf(':');
                 if (separatorIndex > 0) {
                     try {
@@ -160,60 +146,7 @@ public class PontuacaoManager {
         }
     }
 
-    // Método alternativo mais simples usando apenas strings
-    public void adicionarPontuacaoSimples(int pontos) {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault());
-        String dataAtual = sdf.format(new Date());
-        String registro = dataAtual + "=" + pontos;
 
-        // Salvar como string única
-        String pontuacoesAnteriores = prefs.getString("pontuacoes_simples", "");
-        if (pontuacoesAnteriores.isEmpty()) {
-            pontuacoesAnteriores = registro;
-        } else {
-            pontuacoesAnteriores += ";" + registro;
-        }
-
-        prefs.edit().putString("pontuacoes_simples", pontuacoesAnteriores).apply();
-    }
-
-    // Obter pontuações do método simples
-    public List<String> getPontuacoesSimples() {
-        String pontuacoesString = prefs.getString("pontuacoes_simples", "");
-        List<String> resultado = new ArrayList<>();
-
-        if (!pontuacoesString.isEmpty()) {
-            String[] registros = pontuacoesString.split(";");
-
-            // Converter para lista de objetos para ordenar
-            List<PontuacaoEntry> entries = new ArrayList<>();
-            for (String registro : registros) {
-                String[] partes = registro.split("=");
-                if (partes.length == 2) {
-                    try {
-                        int pontos = Integer.parseInt(partes[1]);
-                        entries.add(new PontuacaoEntry(pontos, partes[0]));
-                    } catch (NumberFormatException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-
-            // Ordenar
-            Collections.sort(entries, (o1, o2) -> Integer.compare(o2.pontos, o1.pontos));
-
-            // Format
-            for (int i = 0; i < Math.min(entries.size(), 10); i++) {
-                PontuacaoEntry entry = entries.get(i);
-                resultado.add(String.format("%dº - %d pontos (%s)",
-                        i + 1, entry.pontos, entry.data));
-            }
-        }
-
-        return resultado;
-    }
-
-    // Limpar todas as pontuações
     public void limparPontuacoes() {
         pontuacoes.clear();
         SharedPreferences.Editor editor = prefs.edit();

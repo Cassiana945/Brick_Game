@@ -52,7 +52,7 @@ public class GameOverActivity extends AppCompatActivity {
         Intent i = getIntent();
         int pontos = i.getIntExtra("pontos", 0);
 
-        if (pontos >= 240) { // Mudei para >= caso tenha mais pontos
+        if (pontos >= 240) {
             imgTrofeu.setVisibility(View.VISIBLE);
         } else {
             imgTrofeu.setVisibility(View.GONE);
@@ -60,12 +60,12 @@ public class GameOverActivity extends AppCompatActivity {
 
         textPontos.setText(String.valueOf(pontos));
 
-        // Obter e mostrar pontuação mais alta
+
         PontuacaoManager pontuacaoManager = PontuacaoManager.getInstance(this);
         int recorde = pontuacaoManager.getPontuacaoMaisAlta();
         textRecorde.setText("Recorde: " + recorde);
 
-        // Configurar botão do histórico
+
         btnHistorico.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -73,7 +73,7 @@ public class GameOverActivity extends AppCompatActivity {
             }
         });
 
-        // Configurar botão fechar histórico
+
         btnFecharHistorico.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -81,7 +81,7 @@ public class GameOverActivity extends AppCompatActivity {
             }
         });
 
-        // Configurar botão limpar histórico
+
         btnLimparHistorico.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -111,7 +111,6 @@ public class GameOverActivity extends AppCompatActivity {
 
         PontuacaoManager pontuacaoManager = PontuacaoManager.getInstance(this);
 
-        // Usando o método ordenado que já formata as strings
         List<String> historico = pontuacaoManager.getPontuacoesOrdenadas();
 
         if (historico.isEmpty()) {
@@ -155,7 +154,7 @@ public class GameOverActivity extends AppCompatActivity {
                         PontuacaoManager pontuacaoManager = PontuacaoManager.getInstance(GameOverActivity.this);
                         pontuacaoManager.limparPontuacoes();
                         scrollHistorico.setVisibility(View.GONE);
-                        // Atualizar recorde
+
                         int recorde = pontuacaoManager.getPontuacaoMaisAlta();
                         textRecorde.setText("Recorde: " + recorde);
                         Toast.makeText(GameOverActivity.this, "Histórico limpo!", Toast.LENGTH_SHORT).show();

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E1F5FE"
+    android:padding="10dp">
+
+
+    <ImageView
+        android:id="@+id/trofeu"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:src="@drawable/trofeu"
+        android:visibility="gone"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true" />
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_centerInParent="true">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sua Pontuação"
+            android:fontFamily="@font/jersey_regular"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/pontos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:fontFamily="@font/jersey_regular"
+            android:textColor="#FFFF00"
+            android:textSize="60sp"
+            android:shadowColor="#000000"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="15"/>
+        <TextView
+            android:id="@+id/recorde"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/pontos"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:text="Recorde: 0"
+            android:fontFamily="@font/jersey_regular"
+            android:textColor="@color/black"
+            android:textSize="24sp" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:paddingBottom="20dp">
+
+        <ImageButton
+            android:id="@+id/jogar"
+            android:layout_width="70dp"
+            android:layout_height="80dp"
+            android:layout_margin="10dp"
+            android:src="@drawable/botao_jogar"/>
+
+        <ImageView
+            android:id="@+id/btnHistorico"
+            android:layout_width="70dp"
+            android:layout_height="80dp"
+            android:layout_margin="20dp"
+            android:src="@drawable/botao_historico" />
+
+        <ImageButton
+            android:id="@+id/sair"
+            android:layout_width="70dp"
+            android:layout_height="80dp"
+            android:layout_margin="10dp"
+            android:src="@drawable/botao_sair"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scrollHistorico"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Histórico de Pontuações"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginBottom="30dp" />
+
+            <LinearLayout
+                android:id="@+id/layoutHistorico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/btnLimparHistorico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Limpar Histórico"
+                android:backgroundTint="@color/white"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnFecharHistorico"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fechar"
+                android:backgroundTint="@color/white"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>
